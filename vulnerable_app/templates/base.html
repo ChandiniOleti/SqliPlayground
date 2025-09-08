@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or 'SQLi Playground' }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+<header class="container fade-in">
+  <h1 class="slide-up">SQL Injection <span class="accent">Playground</span></h1>
+  <div class="nav slide-up" style="animation-delay:.05s">
+    <a href="/">Home</a>
+    <a href="/vuln/login">Vulnerable Login</a>
+    <a href="/secure/login">Secure Login</a>
+    <a href="/vuln/search">Vulnerable Search</a>
+    <a href="/secure/search">Secure Search</a>
+    <a href="/logs">App Logs</a>
+    <a href="https://owasp.org/www-community/attacks/SQL_Injection" target="_blank">OWASP SQLi</a>
+  </div>
+</header>
+<div class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="flash {{ 'error' if category == 'error' else '' }} fade-in">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</div>
+</body>
+</html>

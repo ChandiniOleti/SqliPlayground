@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card fade-in">
+  <h2 class="slide-up">Welcome</h2>
+  <p class="muted slide-up" style="animation-delay:.05s">This playground shows how SQL Injection works and how to defend against it. Use the links above to explore vulnerable and secure endpoints. Check logs to see queries executed.</p>
+  <div class="grid">
+    <div class="card slide-up" style="animation-delay:.1s">
+      <h3>Try Vulnerable</h3>
+      <ul>
+        <li><a href="/vuln/login">Vulnerable Login</a></li>
+        <li><a href="/vuln/search">Vulnerable Search</a></li>
+      </ul>
+      <p class="muted">Examples of concatenating user input into SQL strings.</p>
+    </div>
+    <div class="card slide-up" style="animation-delay:.15s">
+      <h3>Then Secure</h3>
+      <ul>
+        <li><a href="/secure/login">Secure Login</a></li>
+        <li><a href="/secure/search">Secure Search</a></li>
+      </ul>
+      <p class="muted">Using parameterized queries prevents injection.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

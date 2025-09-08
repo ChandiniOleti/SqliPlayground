@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card fade-in">
+  <h2 class="slide-up">{{ title }}</h2>
+  {% if error %}
+    <div class="flash error slide-up">{{ error }}</div>
+  {% endif %}
+  <form method="post" action="/{{ action }}" class="slide-up" style="animation-delay:.05s">
+    <div class="grid">
+      <div>
+        <label>Username</label>
+        <input name="username" placeholder="e.g. alice" />
+      </div>
+      <div>
+        <label>Password</label>
+        <input name="password" type="password" placeholder="e.g. password123" />
+      </div>
+    </div>
+    <div style="margin-top:12px"><button type="submit">Login</button></div>
+    <p class="muted" style="margin-top:12px">Try payloads: <code>' OR '1'='1</code>, <code>' OR 1=1 --</code></p>
+  </form>
+</div>
+{% endblock %}

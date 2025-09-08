@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card fade-in">
+  <h2 class="slide-up">{{ title }}</h2>
+  {% if error %}
+    <div class="flash error slide-up">{{ error }}</div>
+  {% endif %}
+  <form method="post" action="/{{ action }}" class="slide-up" style="animation-delay:.05s">
+    <label>Search by username</label>
+    <input name="q" value="{{ q }}" placeholder="e.g. ali or try: %' OR '1'='1' -- " />
+    <div style="margin-top:12px"><button type="submit">Search</button></div>
+  </form>
+</div>
+
+{% if results %}
+<div class="card slide-up" style="animation-delay:.1s">
+  <h3>Results</h3>
+  <table class="table">
+    <thead>
+      <tr>
+        <th class="th">ID</th>
+        <th class="th">Username</th>
+        <th class="th">Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td class="td">{{ r.id }}</td>
+        <td class="td">{{ r.username }}</td>
+        <td class="td">{{ r.email }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}
